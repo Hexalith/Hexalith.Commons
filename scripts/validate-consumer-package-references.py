@@ -89,7 +89,7 @@ def run_example(directory: Path, readme: Path, heading: str) -> None:
     (directory / "Program.cs").write_text(code[0] + "\n", encoding="utf-8")
     subprocess.run(["dotnet", "build", "Consumer.csproj", "--no-restore", "-c", "Release"],
                    cwd=directory, check=True)
-    result = subprocess.check_output(["dotnet", "bin/Release/net11.0/Consumer.dll"], cwd=directory, text=True)
+    result = subprocess.check_output(["dotnet", f"{directory}/bin/Release/net11.0/Consumer.dll"], text=True)
     if result.splitlines() != output[0].splitlines():
         raise ValueError(f"{readme}: expected {output[0]!r}, got {result!r}")
 
