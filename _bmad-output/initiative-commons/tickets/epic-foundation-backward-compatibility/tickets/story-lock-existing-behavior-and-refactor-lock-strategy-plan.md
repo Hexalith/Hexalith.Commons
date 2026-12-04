@@ -38,6 +38,8 @@ so that any future changes are proven safe by test coverage and each ID strategy
 
 ### Acceptance criteria from the v6 epic breakdown
 
+Epic requirements mapped during migration: R1, R2, R3.
+
 **Given** the existing `UniqueHelperTest.cs` test file
 **When** the regression tests run
 **Then** `GenerateDateTimeId()` produces a 17-character datetime string
@@ -219,8 +221,8 @@ Claude Opus 4.6 (1M context)
 
 ### Senior Developer Review (AI)
 
-**Reviewer:** JeromePiquot  
-**Date:** 2026-03-14  
+**Reviewer:** JeromePiquot\
+**Date:** 2026-03-14\
 **Outcome:** Approve
 
 - Git vs story validation: `main..HEAD` contains exactly the two files listed in the story File List (`src/libraries/Hexalith.Commons.UniqueIds/UniqueIdHelper.cs`, `test/Hexalith.Commons.Tests/UniqueIds/UniqueHelperTest.cs`). The promised standalone refactor commit is present as `0b695a7`, and the preceding test-only commit is `a354cc3`.

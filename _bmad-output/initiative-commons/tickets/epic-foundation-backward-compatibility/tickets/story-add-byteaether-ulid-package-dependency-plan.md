@@ -175,8 +175,8 @@ Claude Opus 4.6 (1M context)
 
 ### Senior Developer Review (AI)
 
-**Reviewer:** JeromePiquot  
-**Date:** 2026-03-14  
+**Reviewer:** JeromePiquot\
+**Date:** 2026-03-14\
 **Outcome:** Approve
 
 - Acceptance criteria validated against implementation:

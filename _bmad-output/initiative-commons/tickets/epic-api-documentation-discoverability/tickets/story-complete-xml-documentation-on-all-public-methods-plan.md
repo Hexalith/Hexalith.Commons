@@ -39,6 +39,8 @@ so that I can discover and understand each ID strategy directly via IntelliSense
 
 ### Acceptance criteria from the v6 epic breakdown
 
+Epic requirements mapped during migration: R1.
+
 **Given** all public methods on `UniqueIdHelper`
 **When** a developer hovers over any method in their IDE
 **Then** they see `<summary>`, `<param>`, and `<returns>` XML documentation
@@ -246,8 +248,8 @@ Claude Opus 4.6 (1M context)
 
 ### Senior Developer Review (AI)
 
-**Reviewer:** JeromePiquot  
-**Date:** 2026-03-14  
+**Reviewer:** JeromePiquot\
+**Date:** 2026-03-14\
 **Outcome:** Approved
 
 #### Resolution Summary

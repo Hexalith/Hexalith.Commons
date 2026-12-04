@@ -43,6 +43,8 @@ so that I can choose the right ID strategy in under 30 seconds.
 
 ### Acceptance criteria from the v6 epic breakdown
 
+Epic requirements mapped during migration: R2, R3.
+
 **Given** the `Hexalith.Commons.UniqueIds` package README
 **When** a developer reads the documentation
 **Then** it contains a comparison table showing all three ID strategies with columns: Method, Format, Length, Sortable, Distributed-Safe
@@ -313,8 +315,8 @@ Claude Opus 4.6 (1M context)
 
 ### Senior Developer Review (AI)
 
-**Reviewer:** JeromePiquot  
-**Date:** 2026-03-14  
+**Reviewer:** JeromePiquot\
+**Date:** 2026-03-14\
 **Outcome:** Approved
 
 #### Resolution Summary

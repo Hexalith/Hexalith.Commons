@@ -39,6 +39,8 @@ so that my events, aggregates, and projections sort chronologically without cust
 
 ### Acceptance criteria from the v6 epic breakdown
 
+Epic requirements mapped during migration: R1, R2, R3, R4.
+
 **Given** the `UniqueIdHelper` static class
 **When** a developer calls `GenerateSortableUniqueStringId()`
 **Then** it returns a 26-character Crockford Base32 string conforming to the ULID specification

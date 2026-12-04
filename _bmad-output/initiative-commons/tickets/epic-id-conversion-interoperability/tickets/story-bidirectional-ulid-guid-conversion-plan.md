@@ -45,6 +45,8 @@ so that I can interoperate with external systems that require Guid identifiers w
 
 ### Acceptance criteria from the v6 epic breakdown
 
+Epic requirements mapped during migration: R2, R3, R4.
+
 **Given** a valid ULID string
 **When** a developer calls `ToGuid(string ulid)`
 **Then** it returns a `Guid` that preserves the ULID's identity (per ADR-004)
