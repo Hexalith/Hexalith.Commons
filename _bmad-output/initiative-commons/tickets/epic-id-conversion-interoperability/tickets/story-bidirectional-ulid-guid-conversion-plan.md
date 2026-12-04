@@ -1,6 +1,11 @@
-# Story 3.2: Bidirectional ULID-Guid Conversion
+---
+ticket: 2
+type: feature
+status: done
+title: "Bidirectional ULID-Guid Conversion"
+---
 
-Status: done
+# Story 3.2: Bidirectional ULID-Guid Conversion
 
 ## Story
 
@@ -37,6 +42,36 @@ so that I can interoperate with external systems that require Guid identifiers w
    - And `ExtractTimestamp()` on the result returns a `DateTimeOffset` (does not throw)
 
 7. All existing tests continue to pass (162+ tests as of Story 2.1, plus Story 3.1 tests)
+
+### Acceptance criteria from the v6 epic breakdown
+
+**Given** a valid ULID string
+**When** a developer calls `ToGuid(string ulid)`
+**Then** it returns a `Guid` that preserves the ULID's identity (per ADR-004)
+**And** no ByteAether types appear in the method signature (per ADR-005)
+
+**Given** a `Guid` value
+**When** a developer calls `ToSortableUniqueId(Guid guid)`
+**Then** it returns a 26-character ULID string
+
+**Given** a ULID string converted to Guid via `ToGuid()` then back via `ToSortableUniqueId()`
+**When** the round-trip completes
+**Then** the original ULID string is returned identically (lossless round-trip per FR9)
+
+**Given** a null, empty, or whitespace string passed to `ToGuid()`
+**When** the method is called
+**Then** an `ArgumentException` is thrown (per ADR-006)
+
+**Given** an invalid ULID format string passed to `ToGuid()`
+**When** the method is called
+**Then** a `FormatException` is thrown (per ADR-006)
+
+**Given** a non-ULID Guid (e.g., `Guid.NewGuid()`) passed to `ToSortableUniqueId()`
+**When** the method is called
+**Then** it returns a valid ULID string (does not throw)
+**And** `ExtractTimestamp()` on the result returns a `DateTimeOffset` (does not throw — per Architecture edge case test)
+
+**And** all existing tests continue to pass
 
 ## Prerequisites
 

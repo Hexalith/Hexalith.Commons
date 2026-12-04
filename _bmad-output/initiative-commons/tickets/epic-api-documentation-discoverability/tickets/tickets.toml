@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Complete XML Documentation on All Public Methods"
+description = "IntelliSense explains every public identifier helper method and its caveats."
+verify = "Check XML API documentation and identity-versus-sort-order caveats."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-complete-xml-documentation-on-all-public-methods"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Create README with Comparison Table and Code Examples"
+description = "NuGet consumers can compare the identifier strategies and see how to use all public methods."
+verify = "Check comparison table, examples, install instructions, and package README metadata."
+covers = ["R2", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-create-readme-with-comparison-table-and-code-examples"

@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Add ByteAether.Ulid Package Dependency"
+description = "The project uses the centrally pinned ByteAether.Ulid package to make ULID generation available."
+verify = "Confirm centrally referenced dependency and passing regression evidence."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-add-byteaether-ulid-package-dependency"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Lock Existing Behavior and Refactor Lock Strategy"
+description = "Regression coverage protects existing outputs, and each ID strategy has independent synchronization."
+verify = "Check DateTime length, Base64URL charset and length, and isolated synchronization."
+covers = ["R1", "R2", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-lock-existing-behavior-and-refactor-lock-strategy"

@@ -1,6 +1,11 @@
-# Story 1.2: Lock Existing Behavior and Refactor Lock Strategy
+---
+ticket: 2
+type: feature
+status: done
+title: "Lock Existing Behavior and Refactor Lock Strategy"
+---
 
-Status: done
+# Story 1.2: Lock Existing Behavior and Refactor Lock Strategy
 
 ## Story
 
@@ -30,6 +35,22 @@ so that any future changes are proven safe by test coverage and each ID strategy
 4. **Given** all changes are complete
    **When** `dotnet build` and `dotnet test` are executed
    **Then** zero warnings, zero errors, and all existing + new tests pass
+
+### Acceptance criteria from the v6 epic breakdown
+
+**Given** the existing `UniqueHelperTest.cs` test file
+**When** the regression tests run
+**Then** `GenerateDateTimeId()` produces a 17-character datetime string
+**And** `GenerateUniqueStringId()` produces a 22-character string using only `A-Za-z0-9-_` characters (Base64URL character set)
+**And** the characterization test validates character set and length across 10,000 generated IDs (per ADR-003)
+**And** all new test methods follow the existing sentence-style PascalCase naming convention
+
+**Given** the existing `_lock` field in `UniqueIdHelper.cs`
+**When** the field is renamed to `_dateTimeLock`
+**Then** only `GenerateDateTimeId()` uses `_dateTimeLock`
+**And** `GenerateUniqueStringId()` remains stateless (no lock)
+**And** the lock rename is a standalone commit for clean `git bisect` (per Architecture)
+**And** all existing and new regression tests pass after the rename
 
 ## Tasks / Subtasks
 

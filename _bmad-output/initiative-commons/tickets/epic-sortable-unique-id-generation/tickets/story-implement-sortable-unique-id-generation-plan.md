@@ -1,6 +1,11 @@
-# Story 2.1: Implement Sortable Unique ID Generation
+---
+ticket: 1
+type: feature
+status: done
+title: "Implement Sortable Unique ID Generation"
+---
 
-Status: done
+# Story 2.1: Implement Sortable Unique ID Generation
 
 ## Story
 
@@ -31,6 +36,31 @@ so that my events, aggregates, and projections sort chronologically without cust
 5. **Given** all changes are complete
    **When** `dotnet build` and `dotnet test` are executed
    **Then** zero warnings, zero errors, and all existing + new tests pass
+
+### Acceptance criteria from the v6 epic breakdown
+
+**Given** the `UniqueIdHelper` static class
+**When** a developer calls `GenerateSortableUniqueStringId()`
+**Then** it returns a 26-character Crockford Base32 string conforming to the ULID specification
+**And** no ByteAether types appear in the public API — only `string` is returned (per ADR-005)
+**And** a `_ulidOptions` static readonly field configures monotonic ordering (per ADR-007, ADR-008)
+**And** the exact ByteAether.Ulid API names for generation options and monotonicity configuration are verified before implementation
+
+**Given** 1,000 sequential calls to `GenerateSortableUniqueStringId()`
+**When** the results are sorted via `string.Compare`
+**Then** lexicographic order matches chronological generation order
+
+**Given** 100 parallel tasks each calling `GenerateSortableUniqueStringId()`
+**When** all tasks complete
+**Then** all 100 IDs are unique (zero duplicates)
+
+**Given** multiple calls within the same millisecond
+**When** IDs are generated rapidly
+**Then** monotonic ordering is maintained (each ID is greater than the previous)
+
+**And** all existing tests continue to pass
+
+**Note:** Performance benchmarking (NFR1 — sub-microsecond per call) is deferred to post-MVP per Architecture decision. Coexistence (FR13/FR14) is structurally guaranteed by isolated per-strategy state (ADR-002) and verified by the regression AC.
 
 ## Tasks / Subtasks
 

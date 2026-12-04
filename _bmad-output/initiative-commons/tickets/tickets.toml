@@ -1,0 +1,27 @@
+[[epic]]
+id = 1
+slug = "epic-foundation-backward-compatibility"
+title = "Foundation & Backward Compatibility"
+description = "Developers can trust that existing ID methods (`GenerateDateTimeId()`, `GenerateUniqueStringId()`) continue to work identically after the ByteAether.Ulid dependency is added, the lock strategy is refactored, and Base64URL output is verified."
+covers = ["R2", "R3", "R13"]
+
+[[epic]]
+id = 2
+slug = "epic-sortable-unique-id-generation"
+title = "Sortable Unique ID Generation"
+description = "Developers can generate chronologically sortable, distributed-safe ULID identifiers — the core capability for event sourcing, aggregate snapshots, and any use case requiring natural ordering."
+covers = ["R1", "R4", "R5", "R14"]
+
+[[epic]]
+id = 3
+slug = "epic-id-conversion-interoperability"
+title = "ID Conversion & Interoperability"
+description = "Developers can convert between ULID strings and Guids, extract timestamps from ULIDs, and bridge old/new ID systems with lossless round-trip conversion."
+covers = ["R6", "R7", "R8", "R9"]
+
+[[epic]]
+id = 4
+slug = "epic-api-documentation-discoverability"
+title = "API Documentation & Discoverability"
+description = "Developers can discover all ID strategies via IntelliSense XML docs and a README comparison table with code examples, enabling 30-second decision-making."
+covers = ["R10", "R11", "R12"]

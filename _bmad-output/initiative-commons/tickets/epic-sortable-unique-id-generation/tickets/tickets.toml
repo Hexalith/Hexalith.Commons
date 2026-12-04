@@ -1,0 +1,11 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Implement Sortable Unique ID Generation"
+description = "Developers can generate distributed-safe ULIDs that sort chronologically without custom comparers."
+verify = "Check 26-character output, chronological sorting, concurrent uniqueness, and monotonicity without regressions."
+covers = ["R1", "R2", "R3", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-implement-sortable-unique-id-generation"

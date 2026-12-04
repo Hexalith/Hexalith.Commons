@@ -1,6 +1,11 @@
-# Story 4.1: Complete XML Documentation on All Public Methods
+---
+ticket: 1
+type: feature
+status: done
+title: "Complete XML Documentation on All Public Methods"
+---
 
-Status: done
+# Story 4.1: Complete XML Documentation on All Public Methods
 
 ## Story
 
@@ -31,6 +36,16 @@ so that I can discover and understand each ID strategy directly via IntelliSense
    - Then zero documentation warnings are emitted
 
 6. All existing tests continue to pass (182 tests as of Story 3.2)
+
+### Acceptance criteria from the v6 epic breakdown
+
+**Given** all public methods on `UniqueIdHelper`
+**When** a developer hovers over any method in their IDE
+**Then** they see `<summary>`, `<param>`, and `<returns>` XML documentation
+**And** `ToGuid()` includes a `<remarks>` warning that conversion preserves identity but not sort order (per ADR-004)
+**And** `ToSortableUniqueId(Guid)` includes a `<remarks>` warning that non-ULID Guids produce a valid string but with meaningless timestamp (per ADR-004)
+**And** existing methods (`GenerateDateTimeId`, `GenerateUniqueStringId`) are reviewed and updated if their XML documentation is incomplete or inconsistent with new methods
+**And** the project builds with no documentation warnings
 
 ## Tasks / Subtasks
 

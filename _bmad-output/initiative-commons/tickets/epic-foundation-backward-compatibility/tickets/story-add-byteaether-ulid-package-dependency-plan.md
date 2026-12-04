@@ -1,6 +1,11 @@
-# Story 1.1: Add ByteAether.Ulid Package Dependency
+---
+ticket: 1
+type: feature
+status: done
+title: "Add ByteAether.Ulid Package Dependency"
+---
 
-Status: done
+# Story 1.1: Add ByteAether.Ulid Package Dependency
 
 ## Story
 
@@ -29,6 +34,16 @@ so that ULID generation capabilities are available for implementation in subsequ
 5. **Given** the submodule modification
    **When** the change is reviewed
    **Then** the commit message documents that adding a `<PackageVersion>` entry to `Directory.Packages.props` only centralizes version management — it does NOT add a transitive reference to other projects that don't explicitly reference the package
+
+### Acceptance criteria from the v6 epic breakdown
+
+**Given** the `Hexalith.Builds` submodule contains `Directory.Packages.props`
+**When** a developer checks the package configuration
+**Then** `ByteAether.Ulid` is listed with a pinned version (1.3.2 or later, supporting monotonic generation options)
+**And** `Hexalith.Commons.UniqueIds.csproj` includes a `<PackageReference Include="ByteAether.Ulid" />` (no version — centralized)
+**And** the project builds successfully with no warnings or errors
+**And** all existing tests pass unchanged
+**And** the submodule PR includes a justification that adding a `Directory.Packages.props` entry does not add transitive references to other projects
 
 ## Tasks / Subtasks
 

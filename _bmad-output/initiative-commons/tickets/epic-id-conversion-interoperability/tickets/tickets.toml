@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Extract Timestamp from ULID"
+description = "Developers can recover the UTC creation time of an event or entity directly from its ULID."
+verify = "Check millisecond UTC precision and rejection of invalid input."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-extract-timestamp-from-ulid"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Bidirectional ULID-Guid Conversion"
+description = "Developers can round-trip identifiers between ULID strings and Guids to interoperate with Guid-based systems."
+verify = "Check lossless round-trip and documented invalid-input behavior."
+covers = ["R2", "R3", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-bidirectional-ulid-guid-conversion"

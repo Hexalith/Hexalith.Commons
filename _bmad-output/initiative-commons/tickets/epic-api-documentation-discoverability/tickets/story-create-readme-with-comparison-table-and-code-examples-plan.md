@@ -1,6 +1,11 @@
-# Story 4.2: Create README with Comparison Table and Code Examples
+---
+ticket: 2
+type: feature
+status: done
+title: "Create README with Comparison Table and Code Examples"
+---
 
-Status: done
+# Story 4.2: Create README with Comparison Table and Code Examples
 
 ## Story
 
@@ -35,6 +40,17 @@ so that I can choose the right ID strategy in under 30 seconds.
    - Then the library-specific README (not the repo root README) is displayed via `<PackageReadmeFile>`
 
 7. All existing tests continue to pass (182 tests as of Story 4.1)
+
+### Acceptance criteria from the v6 epic breakdown
+
+**Given** the `Hexalith.Commons.UniqueIds` package README
+**When** a developer reads the documentation
+**Then** it contains a comparison table showing all three ID strategies with columns: Method, Format, Length, Sortable, Distributed-Safe
+**And** it contains code examples for every public method (`GenerateDateTimeId`, `GenerateUniqueStringId`, `GenerateSortableUniqueStringId`, `ExtractTimestamp`, `ToGuid`, `ToSortableUniqueId`)
+**And** it contains NuGet installation instructions
+**And** the comparison table makes the right choice obvious for common use cases (event sourcing → ULID, legacy compatibility → Base64URL, single-machine → DateTime)
+**And** the NuGet package description includes searchable terms (ULID, sortable IDs, Base64URL)
+**And** the README is referenced in `Hexalith.Commons.UniqueIds.csproj` via `<PackageReadmeFile>` for NuGet package display
 
 ## Tasks / Subtasks
 
