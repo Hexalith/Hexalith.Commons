@@ -6,7 +6,7 @@ stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8]
 lastStep: 8
 status: 'complete'
 completedAt: '2026-03-14'
-inputDocuments: ['prd.md', 'project-context.md']
+inputDocuments: ["../prd-commons/prd-commons.md", "../../project-context.md"]
 workflowType: 'architecture'
 project_name: 'Hexalith.Commons'
 user_name: 'JeromePiquot'

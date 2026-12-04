@@ -213,11 +213,11 @@ Run `dotnet build` BEFORE and AFTER changes to verify no new warnings introduced
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics.md#Epic 4 Story 4.1]
-- [Source: _bmad-output/planning-artifacts/architecture.md#ADR-004, ADR-005]
-- [Source: _bmad-output/planning-artifacts/prd.md#FR10]
-- [Source: _bmad-output/planning-artifacts/prd.md#User Journey 1 (Marco) and Journey 2 (Priya)]
-- [Source: _bmad-output/project-context.md#XML documentation mandatory]
+- [Source: epics.md](../../../archive-v6/epics.md) — Epic 4 Story 4.1
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-004, ADR-005
+- [Source: prd-commons.md](../../../prd-commons/prd-commons.md) — FR10
+- [Source: prd-commons.md](../../../prd-commons/prd-commons.md) — User Journey 1 (Marco) and Journey 2 (Priya)
+- [Source: project-context.md](../../../../project-context.md) — XML documentation mandatory
 
 ## Dev Agent Record
 

@@ -371,14 +371,14 @@ Files to modify (3 files, 0 new):
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture.md — ADR-005, ADR-007, ADR-008, Implementation step 9]
-- [Source: _bmad-output/planning-artifacts/architecture.md — Anti-patterns, Enforcement rules, Naming patterns]
-- [Source: _bmad-output/planning-artifacts/epics.md — Story 2.1 acceptance criteria, FR1/FR4/FR5/FR14]
-- [Source: _bmad-output/implementation-artifacts/1-2-lock-existing-behavior-and-refactor-lock-strategy.md — Previous story learnings]
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-005, ADR-007, ADR-008, Implementation step 9
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — Anti-patterns, Enforcement rules, Naming patterns
+- [Source: epics.md](../../../archive-v6/epics.md) — Story 2.1 acceptance criteria, FR1/FR4/FR5/FR14
+- [Source: story-lock-existing-behavior-and-refactor-lock-strategy-plan.md](../../epic-foundation-backward-compatibility/tickets/story-lock-existing-behavior-and-refactor-lock-strategy-plan.md) — Previous story learnings
 - [Source: ByteAether.Ulid v1.3.5 documentation — Verified API names: Ulid.New, GenerationOptions, MonotonicityOptions]
 - [Source: src/libraries/Hexalith.Commons.UniqueIds/UniqueIdHelper.cs — Current source]
 - [Source: test/Hexalith.Commons.Tests/UniqueIds/UniqueHelperTest.cs — Current test patterns]
-- [Source: _bmad-output/project-context.md — 56 project rules]
+- [Source: project-context.md](../../../../project-context.md) — 56 project rules
 
 ## Dev Agent Record
 

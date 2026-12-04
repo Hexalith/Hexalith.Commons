@@ -336,10 +336,10 @@ This story corresponds to **Step 11** of the 12-step test-gated implementation s
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics.md#Epic 3 Story 3.2]
-- [Source: _bmad-output/planning-artifacts/architecture.md#ADR-004, ADR-005, ADR-006]
-- [Source: _bmad-output/planning-artifacts/prd.md#FR7, FR8, FR9]
-- [Source: _bmad-output/planning-artifacts/prd.md#User Journey 4 (Li, Integration Developer)]
+- [Source: epics.md](../../../archive-v6/epics.md) — Epic 3 Story 3.2
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-004, ADR-005, ADR-006
+- [Source: prd-commons.md](../../../prd-commons/prd-commons.md) — FR7, FR8, FR9
+- [Source: prd-commons.md](../../../prd-commons/prd-commons.md) — User Journey 4 (Li, Integration Developer)
 - [Source: ByteAether.Ulid docs — ToGuid(), Ulid.New(Guid) API]
 
 ## Dev Agent Record

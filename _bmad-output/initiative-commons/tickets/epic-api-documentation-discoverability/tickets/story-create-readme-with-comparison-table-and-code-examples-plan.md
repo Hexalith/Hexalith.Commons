@@ -272,10 +272,10 @@ All ULID functionality is now complete. This documentation story is the final de
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics.md#Epic 4 Story 4.2]
-- [Source: _bmad-output/planning-artifacts/prd.md#FR11, FR12]
-- [Source: _bmad-output/planning-artifacts/prd.md#User Journey 2 (Priya — Discovery Path)]
-- [Source: _bmad-output/planning-artifacts/architecture.md#ADR-004, ADR-005]
+- [Source: epics.md](../../../archive-v6/epics.md) — Epic 4 Story 4.2
+- [Source: prd-commons.md](../../../prd-commons/prd-commons.md) — FR11, FR12
+- [Source: prd-commons.md](../../../prd-commons/prd-commons.md) — User Journey 2 (Priya — Discovery Path)
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-004, ADR-005
 - [Source: Hexalith.Builds/Hexalith.Package.props — PackageReadmeFile configuration]
 - [Source: src/libraries/Hexalith.Commons.UniqueIds/UniqueIdHelper.cs — current API surface]
 

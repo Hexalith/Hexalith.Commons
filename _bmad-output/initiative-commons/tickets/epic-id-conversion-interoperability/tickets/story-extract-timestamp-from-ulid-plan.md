@@ -292,14 +292,14 @@ No new files, no package changes, no `.csproj` modifications.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture.md — ADR-005, ADR-006, Implementation step 10, Validation pattern]
-- [Source: _bmad-output/planning-artifacts/architecture.md — Anti-patterns, Enforcement rules, Process patterns]
-- [Source: _bmad-output/planning-artifacts/epics.md — Story 3.1 acceptance criteria, FR6]
-- [Source: _bmad-output/implementation-artifacts/2-1-implement-sortable-unique-id-generation.md — Verified API, patterns, learnings]
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-005, ADR-006, Implementation step 10, Validation pattern
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — Anti-patterns, Enforcement rules, Process patterns
+- [Source: epics.md](../../../archive-v6/epics.md) — Story 3.1 acceptance criteria, FR6
+- [Source: story-implement-sortable-unique-id-generation-plan.md](../../epic-sortable-unique-id-generation/tickets/story-implement-sortable-unique-id-generation-plan.md) — Verified API, patterns, learnings
 - [Source: ByteAether.Ulid v1.3.5 documentation — Verified: `BaUlid.Parse(string)` returns Ulid struct, `.Time` returns `DateTimeOffset`]
 - [Source: src/libraries/Hexalith.Commons.UniqueIds/UniqueIdHelper.cs — Current source with type alias and 3 existing methods]
 - [Source: test/Hexalith.Commons.Tests/UniqueIds/UniqueHelperTest.cs — Current 12 test methods, partial class, existing patterns]
-- [Source: _bmad-output/project-context.md — 56 project rules including testing, validation, analyzer compliance]
+- [Source: project-context.md](../../../../project-context.md) — 56 project rules including testing, validation, analyzer compliance
 
 ## Dev Agent Record
 
@@ -332,8 +332,8 @@ Claude Opus 4.6 (1M context)
 
 - `src/libraries/Hexalith.Commons.UniqueIds/UniqueIdHelper.cs` (modified) — Added `ExtractTimestamp()` method, `CrockfordBase32Pattern()` GeneratedRegex, made class `partial`
 - `test/Hexalith.Commons.Tests/UniqueIds/UniqueHelperTest.cs` (modified) — Added 4 test methods for timestamp extraction and asserted descriptive invalid-format error messages
-- `_bmad-output/implementation-artifacts/3-1-extract-timestamp-from-ulid.md` (modified) — Recorded senior review outcome, review fix, and final done status
-- `_bmad-output/implementation-artifacts/sprint-status.yaml` (modified) — Synced story tracking status to `done`
+- `_bmad-output/initiative-commons/tickets/epic-id-conversion-interoperability/tickets/story-extract-timestamp-from-ulid-plan.md` (modified) — Recorded senior review outcome, review fix, and final done status
+- `_bmad-output/initiative-commons/archive-v6/sprint-status.yaml` (modified) — Synced story tracking status to `done`
 
 ## Senior Developer Review (AI)
 

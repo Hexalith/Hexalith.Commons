@@ -145,9 +145,9 @@ No source code changes. No test changes. No new files.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture.md — ADR-001: ByteAether.Ulid selection rationale]
-- [Source: _bmad-output/planning-artifacts/epics.md — Story 1.1 acceptance criteria]
-- [Source: _bmad-output/planning-artifacts/architecture.md — Implementation sequence steps 1-2]
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-001: ByteAether.Ulid selection rationale
+- [Source: epics.md](../../../archive-v6/epics.md) — Story 1.1 acceptance criteria
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — Implementation sequence steps 1-2
 - [Source: Hexalith.Builds/Props/Directory.Packages.props — centralized package versions]
 - [Source: NuGet — ByteAether.Ulid 1.3.5 (https://www.nuget.org/packages/ByteAether.Ulid)]
 

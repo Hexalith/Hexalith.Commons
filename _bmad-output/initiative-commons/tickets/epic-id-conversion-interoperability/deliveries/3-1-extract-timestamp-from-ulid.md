@@ -6,9 +6,9 @@
 
 ## Artifacts
 
-- Analysis: `_bmad-output/planning-artifacts/architecture.md`
-- Scenario: `_bmad-output/planning-artifacts/epics.md` (Epic 3 / Story 3.1)
-- Specification: `_bmad-output/implementation-artifacts/3-1-extract-timestamp-from-ulid.md`
+- Analysis: [architecture-commons.md](../../../architecture-commons/architecture-commons.md)
+- Scenario: [epics.md](../../../archive-v6/epics.md) (Epic 3 / Story 3.1)
+- Specification: [story-extract-timestamp-from-ulid-plan.md](../tickets/story-extract-timestamp-from-ulid-plan.md)
 - Test Report: `dotnet build Hexalith.Commons.sln -nologo` and `dotnet test Hexalith.Commons.sln -nologo` — 170/170 tests passed
 
 ## Change Summary

@@ -183,14 +183,14 @@ Files to modify (2 files, 0 new):
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture.md — ADR-002: Separate locks per strategy]
-- [Source: _bmad-output/planning-artifacts/architecture.md — ADR-003: Characterization testing for Base64URL]
-- [Source: _bmad-output/planning-artifacts/architecture.md — Implementation sequence steps 3-5, 7-8]
-- [Source: _bmad-output/planning-artifacts/epics.md — Story 1.2 acceptance criteria]
-- [Source: _bmad-output/implementation-artifacts/1-1-add-byteaether-ulid-package-dependency.md — Previous story learnings]
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-002: Separate locks per strategy
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — ADR-003: Characterization testing for Base64URL
+- [Source: architecture-commons.md](../../../architecture-commons/architecture-commons.md) — Implementation sequence steps 3-5, 7-8
+- [Source: epics.md](../../../archive-v6/epics.md) — Story 1.2 acceptance criteria
+- [Source: story-add-byteaether-ulid-package-dependency-plan.md](story-add-byteaether-ulid-package-dependency-plan.md) — Previous story learnings
 - [Source: src/libraries/Hexalith.Commons.UniqueIds/UniqueIdHelper.cs — Current source (lines 17, 27)]
 - [Source: test/Hexalith.Commons.Tests/UniqueIds/UniqueHelperTest.cs — Current test patterns]
-- [Source: _bmad-output/project-context.md — 56 project rules]
+- [Source: project-context.md](../../../../project-context.md) — 56 project rules
 
 ## Dev Agent Record
 

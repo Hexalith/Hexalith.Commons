@@ -3,7 +3,7 @@ type: prd
 title: "Product Requirements Document - Hexalith.Commons.UniqueIds"
 created: 2026-03-14
 stepsCompleted: ['step-01-init', 'step-02-discovery', 'step-02b-vision', 'step-02c-executive-summary', 'step-03-success', 'step-04-journeys', 'step-05-domain', 'step-06-innovation', 'step-07-project-type', 'step-08-scoping', 'step-09-functional', 'step-10-nonfunctional', 'step-11-polish']
-inputDocuments: ['project-context.md']
+inputDocuments: ["../../project-context.md"]
 workflowType: 'prd'
 classification:
   projectType: 'developer_tool'
