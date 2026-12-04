@@ -10,8 +10,6 @@ risk: medium
 
 ---
 
-# Clarify UniqueIds ordering guidance
-
 ## Description
 
 Consumers can sort ULID strings correctly regardless of culture and know what concurrent generation guarantees. Maintainers can distinguish today’s ByteAether options-instance behavior from the historical implementation without rewriting delivery evidence.

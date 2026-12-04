@@ -10,8 +10,6 @@ risk: medium
 
 ---
 
-# Harden UniqueIds regression tests
-
 ## Description
 
 The UniqueIds maintainer can catch regressions in same-millisecond ordering, concurrent uniqueness, canonical ULID format, and legacy coexistence in the committed tests. The retrospective observed no runtime defect, but some existing tests can pass without exercising the behavior they claim to verify.

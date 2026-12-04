@@ -10,8 +10,6 @@ risk: medium
 
 ---
 
-# Verify central dependency handoffs
-
 ## Description
 
 Commons maintainers can show that a feature adding a centrally pinned package restores or builds from the revision that actually lands. The original UniqueIds landing lacked its central pin and was repaired, so this ticket addresses delivery evidence for future handoffs.
