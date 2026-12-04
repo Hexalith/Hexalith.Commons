@@ -7,6 +7,7 @@ after: []
 refined: true
 hitl: false
 risk: medium
+
 ---
 
 # Clarify UniqueIds ordering guidance
@@ -51,5 +52,5 @@ Verify: Use the package example to order that pair under a non-default culture, 
 - delivered requirements — _bmad-output/initiative-commons/tickets/epic-sortable-unique-id-generation/epic-sortable-unique-id-generation.md, R1 and R3
 - consumer guidance — src/libraries/Hexalith.Commons.UniqueIds/README.md, Method Reference and Thread Safety
 - maintainer guidance — _bmad-output/initiative-commons/architecture-commons/architecture-commons.md, Enforcement Rules (Tiered)
-- sorting specification — https://github.com/ulid/spec#sorting
-- versioned dependency contract — https://github.com/ByteAether/Ulid/releases/tag/v1.4.1, Breaking Changes / Migration Warnings
+- [sorting specification](https://github.com/ulid/spec#sorting)
+- [versioned dependency contract](https://github.com/ByteAether/Ulid/releases/tag/v1.4.1), Breaking Changes / Migration Warnings

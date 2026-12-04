@@ -7,6 +7,7 @@ after: []
 refined: true
 hitl: false
 risk: medium
+
 ---
 
 # Harden UniqueIds regression tests
@@ -48,4 +49,4 @@ Verify: Run the Hexalith.Commons.Tests project and confirm the strengthened case
 ## References
 
 - delivered requirements — _bmad-output/initiative-commons/tickets/epic-sortable-unique-id-generation/epic-sortable-unique-id-generation.md, R1–R4
-- format specification — https://github.com/ulid/spec#overflow-errors-when-parsing-base32-strings
+- [format specification](https://github.com/ulid/spec#overflow-errors-when-parsing-base32-strings)

@@ -7,6 +7,7 @@ after: []
 refined: true
 hitl: false
 risk: medium
+
 ---
 
 # Verify central dependency handoffs
@@ -43,6 +44,6 @@ Verify: Find a single evidence record that ties the successful restore or build,
 
 ## References
 
-- first landing — https://github.com/Hexalith/Hexalith.Commons/commit/b384031ea49635244d7b0c7af67537a4b1c35948
-- pin repair — https://github.com/Hexalith/Hexalith.Commons/commit/30f23f090cfc373b1265866f0661976e534f592e
+- [first landing](https://github.com/Hexalith/Hexalith.Commons/commit/b384031ea49635244d7b0c7af67537a4b1c35948)
+- [pin repair](https://github.com/Hexalith/Hexalith.Commons/commit/30f23f090cfc373b1265866f0661976e534f592e)
 - repository policy — AGENTS.md, Git and Submodules and Hexalith.CiCd ownership block
