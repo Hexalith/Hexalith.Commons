@@ -48,25 +48,24 @@ Before working in a Hexalith repository, locate, read, and follow
   remotes, and recent history.
 - Any assistant that proposes or generates a commit message—including Claude,
   Codex, Cursor, GitHub Copilot, and Visual Studio's Copilot commit-message
-  generator—must follow the repository's commitlint configuration. Inspect
-  `commitlint.config.*` and the package scripts before generating the message;
-  those tracked files are authoritative.
+  generator—must follow the Conventional Commits policy enforced by
+  `references/Hexalith.Builds/Github/guard/commitlint_bridge.mjs`.
 - Generate a Conventional Commit header in the form
-  `<type>[optional scope][!]: <description>`. Use an allowed type, a concise
-  lowercase imperative description, a space after the colon, and no trailing
-  period. Put supporting detail in a body after a blank line instead of
-  lengthening the header.
+  `<type>[optional scope][!]: <description>`. Allowed types are `build`, `ci`,
+  `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, and `test`
+  (`chore` is disallowed). Use a concise lowercase imperative description, a
+  space after the colon, and no trailing period. Put supporting detail in a
+  body after a blank line instead of lengthening the header.
 - Never exceed the configured `header-max-length` for the commit title/header
   or `body-max-line-length` for any body line. This repository sets both limits
   to 200 characters.
-- When command execution is available, validate the proposed message with the
-  repository-pinned commitlint command before committing and validate the
-  committed range before pushing. Never bypass commit validation.
-- Before integrating a dependency or bot branch, validate every incoming commit
-  with the pinned commitlint command, including commits a merge would carry into
-  `main`.
-- Integrate branches with invalid messages using a squash merge and one validated
-  Conventional Commit. Keep published history and commitlint rules intact.
+- Validate committed history against `origin/main` with
+  `python3 references/Hexalith.Builds/check.py` before pushing. Never bypass
+  commit validation.
+- Before integrating a dependency or bot branch, verify every incoming commit
+  against the same Conventional Commit rules. Integrate branches with invalid
+  messages using a squash merge and one validated Conventional Commit. Keep
+  published history and commitlint rules intact.
 - In an umbrella workspace, initialize or update only dependencies declared by
   the top-level workspace `.gitmodules` file.
 - Never initialize or update a submodule's nested submodules unless the user
@@ -79,9 +78,50 @@ Before working in a Hexalith repository, locate, read, and follow
 
 - Keep `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md`
   synchronized as normalized text when intentionally updating this shared
-  baseline.
-- Keep repository-specific instructions in repository documentation or
-  configuration, not in these universal entry points.
+  baseline or the managed BMAD context block.
+- Keep longer repository documentation outside these entry points; only
+  compact, verified repo context belongs inside the managed BMAD context block.
+
+<!-- bmad:context -->
+<!-- Verified 2026-12-04 against 8225b10. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+
+## Hexalith.Commons
+
+Modular .NET 11 utility libraries providing 12 shared NuGet packages for Hexalith applications. Built on .NET SDK `11.0.100` (`net11.0`, C# latest), xUnit v3 on Microsoft.Testing.Platform, and Shouldly. Shared Hexalith platform rules live in `references/Hexalith.AI.Tools/hexalith-llm-instructions.md`, and central build/analyzer config lives in `references/Hexalith.Builds/`.
+
+## Policy
+
+- Stay infrastructure-agnostic via Dapr; keep implementations simple and pragmatic.
+- Never implement capabilities already owned by other Hexalith modules (`Hexalith.EventStore`, `Hexalith.Memories`, `Hexalith.FrontComposer`, etc.); reuse or extend the owning module instead.
+- Consult official Dapr documentation (`https://docs.dapr.io/`) and Microsoft Learn (`https://learn.microsoft.com/`) rather than guessing Dapr or .NET APIs.
+
+## Where things are
+
+- Solutions: `Hexalith.Commons.slnx` (canonical dev) and `Hexalith.Commons.Standalone.slnx` (governance inventory of all 20 owned `.csproj` files, zero `references/` paths, enforced by `test/Hexalith.Commons.Tests/SolutionInventoryTest.cs`).
+- Libraries and tests: 12 NuGet libraries in `src/libraries/` and 8 test projects in `test/`.
+- Release packaging and consumer validation: `scripts/pack-release-packages.py`, `scripts/validate-nuget-packages.py`, `scripts/validate-consumer-package-references.py` (invoked in CI by `.github/actions/after-unit-tests/action.yml`).
+- Style and analyzer rules for inherited projects: `references/Hexalith.Builds/Hexalith.globalconfig` (root `.editorconfig` only stops upward inheritance).
+
+## Running and verifying
+
+- Required toolchains: .NET SDK `11.0.100` (`rollForward: latestPatch` in `global.json`), target `net11.0`, Python >= 3.12 for `check.py` and `scripts/*.py`.
+- Restore and build via `Hexalith.Commons.slnx`, then run tests per project under Microsoft.Testing.Platform: `dotnet test --project test/<Project>/<Project>.csproj --no-build --no-restore --stop-on-fail off`; do not run solution-level `dotnet test` or pass `-warnaserror`/`-noAutoResponse`/`--filter` to `dotnet test` (use `-p:TreatWarningsAsErrors=true`, or invoke the built test executable with `-class`/`-method`).
+- Pass `-p:UseHexalithProjectReferences=true` to compile `Hexalith.Commons.Metadatas` against local `references/Hexalith.PolymorphicSerializations` source; `UseNuGetDeps` defaults to `true` even in Debug.
+- Pass `-p:IDEBuild=false` when running `dotnet pack` from VS Code, Cursor, or Visual Studio terminals; `references/Hexalith.Builds/Props/Environment.Build.props` sets `IsPackable=false` for the 4 inherited libraries when `IDEBuild=true`.
+- Run `python3 references/Hexalith.Builds/check.py` on a clean committed tree with `origin/main` fetched and `references/Hexalith.Builds` clean at `v6.13.1`. Because `check.py` runs Stages 1–3 only and skips `.github/actions/after-unit-tests/action.yml`, validate packaging or README changes after a Release build with `python3 scripts/pack-release-packages.py <out> 0.0.0`, `python3 scripts/validate-nuget-packages.py <out>`, and `python3 scripts/validate-consumer-package-references.py <out>`.
+
+## Conventions that differ from defaults
+
+- Preserve the project-local `Directory.Build.props` in the 8 self-contained libraries (`Aspire`, `Diagnostics`, `Http`, `Publication`, `Serialization`, `ServiceDefaults`, `TenantAccess`, `UniqueIds`) instead of making them inherit root `Hexalith.Build.props`; umbrella repos compile them from source without nested `Hexalith.Builds`.
+- Keep Dapr/Aspire AppHost dependencies isolated to `Hexalith.Commons.Aspire` and OpenTelemetry/resilience/service-discovery to `Hexalith.Commons.ServiceDefaults`; keep `Diagnostics`, `Publication`, `Serialization`, `StringEncoders`, and `TenantAccess` free of external NuGet packages.
+- Update `Hexalith.Commons.Standalone.slnx` and the hardcoded 12-package lists in all three `scripts/*.py` whenever adding or renaming a library project.
+
+## Known pitfalls
+
+- Keep a single executable `csharp` block and an exact-matching `text` output block under `### String Utilities` in `README.md` and `#### Named Placeholder Formatting` in `src/libraries/Hexalith.Commons/README.md`; `scripts/validate-consumer-package-references.py` compiles and runs both in CI and fails on stdout mismatch.
+- Never run root `builds-submodule-init.ps1` or rely on root `hexalith-build.yml` (both are obsolete; use `.github/workflows/ci.yml` and `python3 references/Hexalith.Builds/check.py` instead) — `builds-submodule-init.ps1` overwrites `Hexalith.CiCd`-owned `.github/copilot-instructions.md` and recreates broken symlinks.
+
+<!-- /bmad:context -->
 <!-- hexalith-cicd:begin -->
 CI/CD is owned by Hexalith.CiCd.
 
