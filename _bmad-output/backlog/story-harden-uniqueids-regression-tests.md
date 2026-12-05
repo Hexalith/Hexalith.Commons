@@ -2,19 +2,18 @@
 id: 1
 type: story
 title: "Harden UniqueIds regression tests"
-context: ["_bmad-output/initiative-commons/tickets/epic-sortable-unique-id-generation/epic-sortable-unique-id-generation.md"]
+context: ["_bmad-output/initiative-commons/tickets/epic-sortable-unique-id-generation/epic-sortable-unique-id-generation-retrospective.md"]
 after: []
-refined: true
+refined: false
 hitl: false
 risk: medium
-
 ---
+
+# Harden UniqueIds regression tests
 
 ## Description
 
 The UniqueIds maintainer can catch regressions in same-millisecond ordering, concurrent uniqueness, canonical ULID format, and legacy coexistence in the committed tests. The retrospective observed no runtime defect, but some existing tests can pass without exercising the behavior they claim to verify.
-
-Source: UniqueIds retrospective (2026-12-04), action A2.
 
 ## Requirements
 
@@ -46,5 +45,6 @@ Verify: Run the Hexalith.Commons.Tests project and confirm the strengthened case
 
 ## References
 
+- retrospective — _bmad-output/initiative-commons/tickets/epic-sortable-unique-id-generation/epic-sortable-unique-id-generation-retrospective.md, A2 — Strengthen the UniqueIds tests
 - delivered requirements — _bmad-output/initiative-commons/tickets/epic-sortable-unique-id-generation/epic-sortable-unique-id-generation.md, R1–R4
-- [format specification](https://github.com/ulid/spec#overflow-errors-when-parsing-base32-strings)
+- format specification — https://github.com/ulid/spec#overflow-errors-when-parsing-base32-strings
